@@ -102,16 +102,6 @@
     },
     "icon": "bolt",
     "contributes": {
-      "composer.actions": [
-        {
-          "id": "purge-open",
-          "label": {
-            "zh": "破甲",
-            "en": "Purge"
-          },
-          "icon": "bolt"
-        }
-      ],
       "panels": [
         {
           "id": "purge",
@@ -121,9 +111,9 @@
           },
           "icon": "bolt",
           "placement": [
+            "chat.panel",
             "session.tab",
-            "features",
-            "chat.panel"
+            "features"
           ]
         }
       ]
