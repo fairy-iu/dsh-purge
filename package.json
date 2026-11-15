@@ -93,5 +93,38 @@
   "engines": {
     "node": ">=18"
   },
-  "dshTarget": "0.2.0-rc.2"
+  "dshTarget": "0.2.0-rc.2",
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "破甲",
+      "en": "Purge"
+    },
+    "icon": "bolt",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "purge-status",
+          "icon": "bolt",
+          "text": "破甲 …",
+          "panel": "purge"
+        }
+      ],
+      "panels": [
+        {
+          "id": "purge",
+          "title": {
+            "zh": "破甲",
+            "en": "Purge"
+          },
+          "icon": "bolt",
+          "placement": [
+            "session.tab",
+            "features",
+            "chat.panel"
+          ]
+        }
+      ]
+    }
+  }
 }
