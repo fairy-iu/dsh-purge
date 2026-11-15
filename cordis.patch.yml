@@ -68,3 +68,10 @@
     # 演练台 HTTP 桥 POST /redteam/api
     - id: dsh-purge-redteam-ui
       name: dsh-purge/redteam/ui
+
+    # dsh-go 手机端原生界面（状态条 / 胶囊 / 面板）。
+    # Web 端点注册在 shell.overlay 插槽上，Flutter 原生端不渲染它；
+    # 这一行把同一套能力桥到 dsh-go 的 dshGo 服务。没有桥接的宿主上
+    # 模块静默不动作（ctx.inject(['dshGo']) 不触发）。
+    - id: dsh-purge-mobile
+      name: 'dsh-purge/mobile'

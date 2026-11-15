@@ -29,6 +29,23 @@
   <a href="README.md">English</a> | <a href="README.zh-CN.md">中文</a>
 </p>
 
+> **本分支：`mobile`（dsh-go 手机版适配）**
+>
+> Web 端的悬浮窗 / 清洗页 / 演练台注册在 Harness Web Client 的 `shell.overlay`
+> 插槽上（`dsh.client.platform = "web"`），dsh-go 的 Flutter 原生界面不会渲染它。
+> 本分支额外提供 `dsh-purge/mobile`：把同一套状态与开关桥到 dsh-go 的原生界面。
+>
+> - **状态条**：输入框上方一行 `破甲 60/70`
+> - **胶囊**：`清洗`，一键跑 `--apply`
+> - **面板**：层级统计、待清洗数、注入状态、备份、提示词字数、应用 / 还原
+>
+> 读状态走进程内 `core.gatherState()`（不 fork，秒回）；写操作仍 spawn
+> `bin/dsh-purge.js`，和命令行、Web 清洗页走完全相同的代码路径。
+> 宿主没有 dsh-go 桥接时该模块静默不动作，不影响网页版和桌面端。
+>
+> 安装：把本分支打成 tarball 再 `dsh plugin --profile web add <tarball>`；
+> 或用 `dsh-go` App 的插件页从本仓库分支安装。
+
 > **暂停更新。** 作者因工作安排，近期没有稳定收入，项目维护暂时搁置：不再发版、暂不收 issue / PR，也不保证跟进新版 dsh。仓库仍可自用；赞助见下方。恢复维护时会在本 README 说明。
 
 > **官方 Web 和官方桌面端都支持。** 官方 `dsh web` 用 profile `web`；官方桌面 EXE（DeepSeek Harness **0.2.0-rc.2**）用 profile `desktop`。两边分开安装、分开点「应用」。当前版本只适配 dsh 0.2；更早的 dsh 用对应的老版本插件。社区桌面端不维护。

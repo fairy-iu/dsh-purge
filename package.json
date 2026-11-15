@@ -13,7 +13,8 @@
     "./redteam/store": "./lib/redteam/store.js",
     "./redteam/ui": "./lib/redteam/ui.js",
     "./redteam/tools": "./lib/redteam/tools.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./mobile": "./lib/mobile.js"
   },
   "bin": {
     "dsh-purge": "bin/dsh-purge.js"
@@ -31,7 +32,8 @@
     "screenshots.json",
     "README.md",
     "README.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "lib/mobile.js"
   ],
   "scripts": {
     "embed-prompt": "node scripts/embed-default-prompt.mjs",
