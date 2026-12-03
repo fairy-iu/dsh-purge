@@ -17,7 +17,8 @@
     "./mobile": "./lib/mobile.js"
   },
   "bin": {
-    "dsh-purge": "bin/dsh-purge.js"
+    "dsh-purge": "bin/dsh-purge.js",
+    "dsh-purge-maintenance": "bin/dsh-purge-maintenance.js"
   },
   "files": [
     "lib",
@@ -94,6 +95,19 @@
     "node": ">=18"
   },
   "dshTarget": "0.2.0-rc.2",
+  "dshPurge": {
+    "customizations": ["mobile-native"],
+    "updateSource": {
+      "provider": "github",
+      "repo": "fairy-iu/dsh-purge",
+      "ref": "master",
+      "mode": "preview-only",
+      "protectLocalCustomizations": true
+    },
+    "maintenance": {
+      "revision": "mobile-reliability-20261203-r1"
+    }
+  },
   "dshGo": {
     "v": 1,
     "title": {

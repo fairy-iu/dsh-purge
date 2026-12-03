@@ -2,6 +2,9 @@
 
 import * as core from "../lib/core.js";
 import * as rules from "../lib/rules.js";
+import path from "node:path";
+import { readMaintenanceReceipt } from "../lib/maintenance-runner.js";
+import { runtimeVersionTracker } from "../lib/runtime-version.js";
 
 const args = process.argv.slice(2);
 
@@ -37,6 +40,27 @@ function printStatus(state) {
     out.push(`    ${mark} [#${String(p.id).padEnd(2)}] ${p.name.padEnd(30)} ${p.layer}/${p.layer_en} — ${s}`);
   }
   out.push("");
+  if (state.patch_details) {
+    out.push("");
+    out.push("  维护证据 / filesystem observation（运行效果另行核验）");
+    for (const [name, count] of Object.entries(state.patch_details.tally)) {
+      if (count && name !== "total") out.push(`    ${name}: ${count}`);
+    }
+    for (const row of state.patch_details.rows) {
+      if (!["applied", "no_pkg", "na"].includes(row.status)) {
+        out.push(`    #${row.id} ${row.status}: ${row.reason} ${row.advice}`);
+      }
+    }
+  }
+  if (state.maintenance_update) {
+    const update = state.maintenance_update;
+    out.push(`  更新来源 / source ${update.source.repo || "?"} · ${update.source.ref || "?"}`);
+    out.push(`  更新保护 / policy ${update.code || "configured"}: ${update.error || "来源已声明"}`);
+  }
+  if (state.maintenance_receipt) {
+    const receipt = state.maintenance_receipt;
+    out.push(`  最近操作 / operation ${receipt.operationId || "?"}: ${receipt.state} exit=${receipt.exitCode ?? "?"} signal=${receipt.signal || "-"}`);
+  }
   out.push(`  shim: dsh.cmd=${state.shim_cmd}  dsh.ps1=${state.shim_ps1}  dsh=${state.shim_bin}`);
   return out.join("\n");
 }
@@ -46,7 +70,8 @@ async function main() {
 
   if (mode === "--help" || args.includes("-h")) {
     console.log(`dsh-purge 用法:
-  dsh-purge --status     显示状态
+  dsh-purge --status     显示状态（加 --json 输出证据与回执）
+  dsh-purge-maintenance --help  显式快照、校验、恢复与离线更新预览
   dsh-purge --apply      应用全部清洗（提示词+代码+shim+override）
   dsh-purge --revert     回滚还原
   dsh-purge --uninstall  卸载插件（已应用则先还原）
@@ -55,7 +80,16 @@ async function main() {
     return;
   }
 
+  if (args.includes("--json") && mode !== "--status") throw new Error("--json 必须与 --status 一起使用");
   const state = await core.gatherState();
+  if (mode === "--status") {
+    state.maintenance_receipt = readMaintenanceReceipt({ stateDir: path.join(state.dsh_home, "dsh-purge") });
+    state.plugin_identity = runtimeVersionTracker.status();
+    if (args.includes("--json")) {
+      console.log(JSON.stringify(state, null, 2));
+      return;
+    }
+  }
   console.log(printStatus(state));
   console.log("");
 
