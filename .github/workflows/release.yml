@@ -23,9 +23,7 @@ jobs:
 
       - name: Syntax-check plugin entry
         run: |
-          node --check lib/index.js
-          node --check lib/core.js
-          node --check lib/reapply.js
+          for f in lib/*.js; do node --check "$f"; done
           node --input-type=module -e "import './lib/index.js'"
 
       - name: Publish GitHub Release

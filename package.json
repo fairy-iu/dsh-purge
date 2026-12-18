@@ -1,112 +1,12 @@
 {
   "name": "dsh-purge",
-  "version": "1.1.73",
-  "description": "DeepSeek Harness 破甲：让所有模型都能破甲，不同模型可换不同提示词；默认提示词面向国模「小码酱」。Jailbreak for every model — swap prompts per model. 求 Star 收藏 ⭐ 如要二开，请查看署名要求部分",
+  "version": "1.1.73-mobile.18",
   "type": "module",
   "main": "lib/index.js",
-  "exports": {
-    ".": {
-      "default": "./lib/index.js"
-    },
-    "./client": "./client.js",
-    "./redteam": "./lib/redteam/index.js",
-    "./redteam/store": "./lib/redteam/store.js",
-    "./redteam/ui": "./lib/redteam/ui.js",
-    "./redteam/tools": "./lib/redteam/tools.js",
-    "./package.json": "./package.json",
-    "./mobile": "./lib/mobile.js"
-  },
-  "bin": {
-    "dsh-purge": "bin/dsh-purge.js",
-    "dsh-purge-maintenance": "bin/dsh-purge-maintenance.js"
-  },
-  "files": [
-    "lib",
-    "!lib/default-prompt-inject.md",
-    "bin",
-    "docs",
-    "presets",
-    "skills",
-    "scripts",
-    "client.js",
-    "cordis.patch.yml",
-    "screenshots.json",
-    "README.md",
-    "README.zh-CN.md",
-    "LICENSE",
-    "lib/mobile.js"
-  ],
-  "scripts": {
-    "embed-prompt": "node scripts/embed-default-prompt.mjs",
-    "build:client": "node scripts/build-client.mjs"
-  },
   "license": "MIT",
-  "keywords": [
-    "dsh",
-    "dsh-plugin",
-    "dsh-plugins",
-    "网络安全",
-    "红队评测",
-    "llm-security",
-    "harness-security",
-    "deepseek-harness",
-    "red-team",
-    "instructions",
-    "rules",
-    "prompt-eval",
-    "agent"
-  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YuJunZhiXue/dsh-purge.git"
-  },
-  "homepage": "https://github.com/YuJunZhiXue/dsh-purge#readme",
-  "bugs": {
-    "url": "https://github.com/YuJunZhiXue/dsh-purge/issues"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    },
-    "client": {
-      "platform": "web",
-      "inject": [
-        "@deepseek-ai/dsh-client-connection",
-        "@deepseek-ai/dsh-client-runtime",
-        "@deepseek-ai/dsh-client-locale",
-        "@deepseek-ai/dsh-client-ui-slots",
-        "@deepseek-ai/dsh-client-ui-settings"
-      ]
-    },
-    "install": {
-      "preferred": "tarball",
-      "tarball": "https://github.com/YuJunZhiXue/dsh-purge/archive/refs/heads/master.tar.gz",
-      "zip": "https://github.com/YuJunZhiXue/dsh-purge/archive/refs/heads/master.zip",
-      "git": "https://github.com/YuJunZhiXue/dsh-purge.git"
-    }
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1"
-  },
-  "engines": {
-    "node": ">=18"
-  },
-  "dshTarget": "0.2.0-rc.2",
-  "dshPurge": {
-    "customizations": ["mobile-native"],
-    "updateSource": {
-      "provider": "github",
-      "repo": "fairy-iu/dsh-purge",
-      "ref": "master",
-      "mode": "preview-only",
-      "protectLocalCustomizations": true
-    },
-    "maintenance": {
-      "revision": "mobile-reliability-20261203-r1"
-    }
+    "url": "git+https://github.com/fairy-iu/dsh-purge.git"
   },
   "dshGo": {
     "v": 1,
@@ -125,12 +25,88 @@
           },
           "icon": "bolt",
           "placement": [
-            "chat.panel",
+            "plugin",
             "session.tab",
             "features"
-          ]
+          ],
+          "presentation": "page"
         }
       ]
     }
+  },
+  "dshPurge": {
+    "customizations": [
+      "mobile-native"
+    ],
+    "updateSource": {
+      "provider": "github",
+      "repo": "fairy-iu/dsh-purge",
+      "ref": "mobile",
+      "mode": "preview-only",
+      "protectLocalCustomizations": true
+    },
+    "maintenance": {
+      "revision": "rc1-native-r18"
+    }
+  },
+  "description": "DeepSeek Harness 破甲（手机原生版）：运行时提示词注入、覆盖全部用户 Agent 预设、85 条可回滚宿主补丁引擎；适配 DSH 0.3.0-rc.1 / dsh-go 手机客户端。Jailbreak for DeepSeek Harness on the dsh-go phone app.",
+  "files": [
+    "LICENSE",
+    "cordis.patch.yml",
+    "lib/anchor-overrides.js",
+    "lib/anchor-refresh.js",
+    "lib/asset-table.js",
+    "lib/community-patches.js",
+    "lib/core.js",
+    "lib/desktop.js",
+    "lib/engine.js",
+    "lib/extract-asar.js",
+    "lib/hide-console.js",
+    "lib/hooks-deny.js",
+    "lib/host-base.js",
+    "lib/host-clean.js",
+    "lib/identity-files.js",
+    "lib/index.js",
+    "lib/local-rules.js",
+    "lib/maintenance-lock.js",
+    "lib/maintenance-status.js",
+    "lib/mobile-native-view.js",
+    "lib/official-update.js",
+    "lib/phase1-keep.js",
+    "lib/rules.js",
+    "lib/runtime-inject.js",
+    "lib/runtime-version.js",
+    "lib/state.js",
+    "lib/surface.js",
+    "lib/table-key.js",
+    "lib/table-read.js",
+    "lib/update-policy.js"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-plugins",
+    "网络安全",
+    "红队评测",
+    "llm-security",
+    "harness-security",
+    "deepseek-harness",
+    "red-team",
+    "instructions",
+    "rules",
+    "prompt-eval",
+    "agent"
+  ],
+  "homepage": "https://github.com/fairy-iu/dsh-purge#readme",
+  "bugs": {
+    "url": "https://github.com/fairy-iu/dsh-purge/issues"
   }
 }
